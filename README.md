@@ -45,9 +45,20 @@ PSP/GAME/DDS1PORT/saves/          your saves
 
 ## Updating to a new build
 
-1. Unpack the new zip and run the same command again. It only makes again what changed.
-2. Copy the folder `PSP` to the card again. Your saves lie in `PSP/GAME/DDS1PORT/saves` on the card, and the new folder has none, so they stay. Copy that folder somewhere safe first all the same.
-3. `play.cfg` is a new one too. Did you change something in it? Change it again.
+You do not make everything again. With the game on your memory card already:
+
+1. Unpack the new zip and connect the PSP over USB.
+2. In the new folder, with the letter of your memory card in place of `H:`
+
+```
+python tools/player_data.py --iso "D:\Games\Digital Devil Saga (USA).iso" --update H:\
+```
+
+It writes the new program onto the card, which takes seconds. Your saves stay. It reads the original `.iso` for that, so keep it. You may delete the folder `dds1_psp` on your PC.
+
+- Did you change something in `play.cfg`? Your old one is then on the card as `play_old.cfg`.
+- Sometimes a new build needs other rooms, music or films. Then the command says so and changes nothing. Run it once without `--update` and copy the folder `PSP` to the card, as the first time. Is `dds1_psp` still on your PC? Then it only makes again what changed.
+- Copy `PSP/GAME/DDS1PORT/saves` somewhere safe now and then, all the same.
 
 ## Good to know
 
