@@ -2,7 +2,7 @@
 
 Builds of the PSP port of Digital Devil Saga (dds1). The latest build is on the [Releases](../../releases) page.
 
-This repo holds the program and the scripts that make its data, nothing from the game: no disc image, no saves, no music or movies. You make those yourself from your own disc, and they stay on your memory card. Even the program is not whole without your disc: the tables of the game's own executable are left out, and the script puts them back from your image.
+This repo holds the program and the scripts that make its data, nothing from the game: no disc image, no saves, no music or movies. You make those yourself from your own disc, and they stay on your memory card. Even the program is not whole without your disc: the tables of the game's own executable are left out, and the script puts them back from your image. One thing in the download is the game's own art, by Atlus: the icon and the background you see in the PSP's menu.
 
 ⚠️ This is an early test build, not a finished port. Expect glitches, and save often.
 
