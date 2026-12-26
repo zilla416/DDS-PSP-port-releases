@@ -60,9 +60,10 @@ PSP/GAME/DDS1PORT/saves/          your saves
 
 ## Reporting a problem
 
-- In https://discord.gg/TGetAmNaHE #feedback say what happened and where in the game, which PSP you have, which custom firmware, and which build (the release name, for example `psp21`).
+- In https://discord.gg/TGetAmNaHE #feedback say what happened and where in the game, which PSP you have, which custom firmware, and which build (the release name, for example `psp22`).
 - Copy the newest `log_*.txt` from `PSP/GAME/DDS1PORT` and send it, and `crash_*.txt` if there is one. Each start writes a log of its own. You may delete old ones.
 - A photo of the screen helps.
+- Something flickers or looks wrong for a moment? Hold **L** and **R** and press **SELECT**. The game waits a moment and keeps six pictures in a row on the card. Send the new `shot_*.raw` files with the log. (From `psp22` on.)
 
 ## Other people's work
 
