@@ -6,7 +6,7 @@
 💡 Like a magician's trunk: most of it is coloured paper that needs no lamp. Only the few solid props have to be lit, and those get a photo of their own.
 
 A spell is mostly flat pictures and unlit meshes: platform/psp/flat_draw.c takes those from the game's own drawing lists, so they need no pack. A model with light is another matter: the PS2's vector chip
-lights it, and here the PSP's chip does that from a pack, as it does for people (tools/people_pack.py). Without one it is not drawn: a rock, a blade or a block of ice was missing.
+lights it, and here the PSP's chip does that from a pack, as it does for people (tools/people_pack.py). Without one platform/psp/slips.h lights the meshes corner by corner, which is slower.
 What is in the file: "BED300", a table of what happens when, and between other things whole models as in model/*.PB: a packet with pictures (TXP0), then one with the model (MD00). The decomp has no layout of
 the table yet, so the models are looked for by their two packets. A wrong find does no harm: on the PSP a piece is found by the sum of its bytes, never by its place.
 The packs: <name>_NN.body, numbered from 0 without a gap (platform/psp/room_draw.c on_spell asks until one is not there). A file with nothing to light gives none.
@@ -33,7 +33,7 @@ MOST_MODELS = 8          # as SPELL_MODELS in platform/psp/room_draw.c; the disc
 
 
 def models_of(data: bytes) -> List[bytes]:
-	"""Each model with its pictures, as a file of its own. One without pictures is left out: nothing of that kind is lit on the disc (107 of 612, all unlit)."""
+	"""Each model with its pictures, as a file of its own. One without pictures of its own is left out: 217 of the disc's 612. 12 of those have light, in 7 spells: platform/psp/slips.h lights them itself (kb/flubs/F27-the-model-without-pictures.md)."""
 	starts = {}   # where the pictures end, and so the model begins: where they begin
 	for m in re.finditer(b"TXP0", data):
 		at = m.start() - 8

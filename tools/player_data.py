@@ -58,6 +58,9 @@ OLD = {                      # checks() with the tools of psp21, psp22 and psp23
 	STEPS[1][0]: "43335037205f2990762e9163d4f05317df4fa19e",
 	STEPS[2][0]: "03343542e9c2a5a5f22be91b06c40ff8b3e5087b",
 	STEPS[3][0]: "3c86cd10af2088f0d0bf1ddcd3423ddf384dbe8c"}
+# A number of checks() now: the older ones whose tools make the very same files. Without a line here a changed comment sends every tester through a new conversion of half an hour.
+SAME: Dict[str, Tuple[str, ...]] = {
+	"757fc505d8a1c04ad30584b3227aae690c8280af": (OLD[STEPS[1][0]],)}   # spell_pack.py got other comments after psp25, the code is the same (compared without comments, 2026-12-27)
 
 
 class DataError(Exception):
@@ -133,6 +136,10 @@ def checks() -> Dict[str, str]:
 	return {title: digest(*(TOOLS / t for t in tools), ADD if "dds1.iso" in names else "") for title, names, tools in STEPS}
 
 
+def still_good(note: Optional[str], now: str) -> bool:
+	return note == now or note in SAME.get(now, ())
+
+
 # ---- the steps ----
 def take_files(disc: Disc, work: Path) -> int:
 	"""The files the packs are made from, out of the game's archive."""
@@ -200,7 +207,7 @@ def make_all(a: argparse.Namespace) -> Path:
 
 	def step(k: int, make: Callable[[], None]) -> None:
 		title, names, _ = STEPS[k]
-		if notes.get(title) == want[title] and all((game / n).exists() for n in names):
+		if still_good(notes.get(title), want[title]) and all((game / n).exists() for n in names):
 			print(f"{title}: already there")
 			return
 		print(f"{title} ...", flush=True)
@@ -280,7 +287,7 @@ def update(a: argparse.Namespace) -> None:
 		notes = {}                                   # a damaged note proves nothing
 	want = checks()
 	films = STEPS[3][0]
-	new = [title for title, names, _ in STEPS if (notes.get(title) != want[title] or not all((game / n).exists() for n in names)) and not (title == films and not (game / "films").exists())]
+	new = [title for title, names, _ in STEPS if (not still_good(notes.get(title), want[title]) or not all((game / n).exists() for n in names)) and not (title == films and not (game / "films").exists())]
 	if new:
 		raise DataError("the card needs more than the new program: " + "; ".join(t.partition(": ")[2] for t in new) + ". This build makes that in another way, or it is not on the card. Nothing was changed.\n"
 			"Run the command without --update, then copy the folder PSP to the card. Your saves stay")
