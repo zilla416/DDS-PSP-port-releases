@@ -38,7 +38,7 @@ PSP/GAME/DDS1PORT/tunes.pack      music
 PSP/GAME/DDS1PORT/films/          films
 PSP/GAME/DDS1PORT/play.cfg        settings
 PSP/GAME/DDS1PORT/runs.txt        the start list
-PSP/GAME/DDS1PORT/splash.pack     the start screen with the eye
+PSP/GAME/DDS1PORT/splash.pack     the start screen with the credits. Without it the game does not start
 PSP/GAME/DDS1PORT/saves/          your saves
 ```
 
