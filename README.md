@@ -10,7 +10,7 @@ Megaten Vita Ports Discord server: https://discord.gg/TGetAmNaHE
 
 ## What you need
 
-- **A PSP with 64 MB of memory:** PSP-2000, PSP-3000, PSP Go or PSP Street. The PSP-1000 has 32 MB, the game does not fit. So far it was only tried on a **PSP Go**: if you have another model, your report is worth a lot.
+- **A PSP with 64 MB of memory:** PSP-2000, PSP-3000, PSP Go or PSP Street. The PSP-1000 has 32 MB, the game does not fit. So far it was tried on a **PSP Go**, and by a tester on a **PSP-3000**. If you have another model, your report is worth a lot.
 - **Custom firmware.** Tried with ARK-5 only.
 - **4 GB free on the memory card.**
 - Your own disc image of **Digital Devil Saga (USA)**, a plain `.iso` (SLUS-20974). Other regions and DDS2 are refused.
@@ -38,6 +38,7 @@ PSP/GAME/DDS1PORT/tunes.pack      music
 PSP/GAME/DDS1PORT/films/          films
 PSP/GAME/DDS1PORT/play.cfg        settings
 PSP/GAME/DDS1PORT/runs.txt        the start list
+PSP/GAME/DDS1PORT/splash.pack     the start screen with the eye
 PSP/GAME/DDS1PORT/saves/          your saves
 ```
 

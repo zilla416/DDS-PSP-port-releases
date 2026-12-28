@@ -42,7 +42,7 @@ from tools import pack_all, pack_shelf, program_part, psp_disc  # noqa: E402   (
 
 FOLDER = "DDS1PORT"
 PART = ROOT / "program.part"
-SETTINGS = ("play.cfg", "runs.txt")
+SETTINGS = ("play.cfg", "runs.txt", "splash.pack")   # what lies beside the program and is made on our PC: the settings, and the eye splash
 EXECUTABLE, TABLE, FILES = "SLUS_209.74;1", "DDS3.DDT;1", "DDS3.IMG;1"
 ADD = ("MOVIE/E607*",)       # besides what psp_disc.py takes along by itself: as in the image the PSP was tested with
 ROOM = 8 * 10**9             # bytes: 3.7 GB for the card (measured, 2026-12-25), and the work folder beside it
